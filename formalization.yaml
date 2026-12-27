@@ -1,0 +1,89 @@
+version: "v0.4"
+
+project:
+  name: "Confluence and an effective strategy for combinatory logic with conditional surjective pairing"
+  description: >-
+    A Lean 4 proof that combinatory logic with conditional rules for surjective pairing is confluent
+    and has an effective normalizing strategy. The rules are those of I, K and S, the two projection
+    rules, and two conditional rules: a pair of the first projection of x and the second projection
+    of y reduces to x, and also to y, if x and y are convertible. Convertible means equal in the
+    system itself. The strategy is a primitive recursive function on
+    terms that makes one step at a time and reaches the normal form of every term that has one.
+  authors:
+    - "Maximiliano Onofre Martínez"
+  responsible_maintainers:
+    - "Maximiliano Onofre Martínez"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Confluence and an effective strategy for combinatory logic with conditional surjective pairing"
+    authors:
+      - "Maximiliano Onofre Martínez"
+    type: "original-proof"
+    relationship: "other"
+    location: "CLPair/Main.lean, theorems CLPair.confluence and CLPair.effectiveStrategy"
+    note: >-
+      The proofs are first presented in this repository. We know of no earlier answer to either
+      question: a search in December 2026, starting from the papers that cite the 1989 paper below,
+      found none.
+  - title: "The RTA list of open problems"
+    authors:
+      - "Nachum Dershowitz"
+      - "Jean-Pierre Jouannaud"
+      - "Jan Willem Klop"
+    id: "https://www.cs.tau.ac.il/~nachum/rtaloop/problems/17.html"
+    type: "other"
+    location: "Problem 17"
+    relationship: "background"
+    note: >-
+      Asks whether the system is confluent and whether it has an effective normal form strategy, the
+      two questions answered here. The definitions follow this source. It does not define
+      "effective", which is usually read as recursive; the strategy given here is primitive recursive.
+  - title: "Unique normal forms for lambda calculus with surjective pairing"
+    authors:
+      - "Jan Willem Klop"
+      - "Roel de Vrijer"
+    id: "https://doi.org/10.1016/0890-5401(89)90014-X"
+    type: "paper"
+    location: "Information and Computation 80 (1989), 97-113; Section 5"
+    relationship: "background"
+    note: >-
+      Asks the corresponding questions for the lambda calculus, with slightly more general
+      conditional rules.
+
+classification:
+  arxiv: ["cs.LO", "math.LO"]
+  msc2020: ["03B40", "68Q42", "68V20"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-6", "claude-fable-5-2"]
+      framework: "Claude Code"
+  notes: >-
+    Directed by Maximiliano Onofre Martínez. The proof was developed, and the Lean code and
+    documentation were written, by Claude.
+
+status:
+  scope: "Complete proofs of the theorems CLPair.confluence and CLPair.effectiveStrategy."
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "CLPair.confluence"
+      file: "CLPair/Main.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "CLPair.effectiveStrategy"
+      file: "CLPair/Main.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: "None known."
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements and the proofs were reviewed by AI agents. The proofs have not been reviewed by a
+    human expert.
