@@ -43,7 +43,10 @@ that makes one step from every term that is not normal, and that reaches the nor
 term that has one when it is iterated. `PrimitiveRecursive F` means that `F` is primitive recursive on
 the codes of the terms, and in particular recursive.
 
-`#print axioms` gives `[propext, Classical.choice, Quot.sound]` for both.
+[`CLPair/Strategy/ManySteps.lean`](CLPair/Strategy/ManySteps.lean) has a shorter proof for a strategy
+that may make several steps at a time, `Strategy.manySteps`.
+
+`#print axioms` gives `[propext, Classical.choice, Quot.sound]` for all three.
 
 ## Checking
 
@@ -61,14 +64,14 @@ definitions of `Statement.lean` verbatim.
 
 ## Layout
 
-`CLPair/` has 21 files, about 5,400 lines. Start with `Statement.lean` (the definitions) and `Main.lean`
+`CLPair/` has 22 files, about 5,700 lines. Start with `Statement.lean` (the definitions) and `Main.lean`
 (the theorems and an outline of the proofs).
 
 | Folder | Files | Contents |
 |---|---:|---|
 | `Syntax/` | 1 | basic facts on terms, conversion and reduction |
 | `Comparison/` | 5 | the comparison of two terms by their heads; it is the conversion, and gives a common reduct |
-| `Strategy/` | 13 | the strategy, the certificates for the condition, and why it reaches the normal form |
+| `Strategy/` | 14 | the strategy, the certificates for the condition, and why it reaches the normal form; the shorter strategy with several steps at a time |
 
 [`formalization.yaml`](formalization.yaml) records the sources, authorship and review status.
 
